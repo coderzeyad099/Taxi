@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>تطبيق حجوزات التاكسي - خطة المشروع (نسخة متجاوبة بالكامل)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #f4f7fc 0%, #e9eef3 100%);
+            color: #1f2a44;
+            line-height: 1.5;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0b2b5e, #132c4c);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.6rem, 6vw, 2.5rem);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .hero h1 i {
+            margin-left: 0.5rem;
+            color: #ffd966;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff9f1c;
+            color: #1f2a44;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .content {
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.4rem, 5vw, 1.9rem);
+            font-weight: 700;
+            margin: 1.5rem 0 1rem;
+            border-right: 6px solid #ff9f1c;
+            padding-right: 1rem;
+            color: #0b2b5e;
+        }
+
+        /* الشبكات المتجاوبة */
+        .grid-3,
+        .grid-2,
+        .grid-roles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2edf7;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card i {
+            font-size: 1.8rem;
+            color: #ff9f1c;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #0f2b4d;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .role-badge {
+            background: #eef2ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .tech-stack {
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .tech-tag {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .tech-tag i {
+            margin-left: 0.3rem;
+            color: #ff9f1c;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .feature-list li i {
+            font-size: 1rem;
+            width: 1.4rem;
+            margin-top: 0.2rem;
+            color: #2b7a4b;
+        }
+
+        /* جداول متجاوبة (تمرير أفقي) */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-radius: 1rem;
+        }
+
+        .estimates-table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .estimates-table th {
+            background: #0b2b5e;
+            color: white;
+            padding: 0.8rem;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .estimates-table td {
+            padding: 0.7rem;
+            border-bottom: 1px solid #e2edf7;
+            text-align: right;
+        }
+
+        .estimates-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .total-row {
+            background: #fff6e5;
+            font-weight: bold;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: #4a627a;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #cbd5e1, transparent);
+        }
+
+        .footer {
+            background: #0b2b5e;
+            color: white;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-demo {
+            background: #ff9f1c;
+            color: #1f2a44;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-demo:hover {
+            background: #ffb347;
+            transform: scale(1.02);
+        }
+
+        /* تحسين للشاشات الصغيرة جداً */
+        @media (max-width: 600px) {
+            .content {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .card h3 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                margin-top: 1rem;
+            }
+
+            .hero {
+                padding: 1.5rem 1rem;
+            }
+
+            .estimates-table th,
+            .estimates-table td {
+                padding: 0.5rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1><i class="fas fa-taxi"></i> تطبيق حجوزات التاكسي الذكي</h1>
+            <p>نظام متكامل للإدارة، الحجوزات الفورية، الدردشة، وتتبع السائقين لحظة بلحظة</p>
+            <div class="badge"><i class="fas fa-check-circle"></i> Laravel + Firebase (بدون WebSockets)</div>
+        </div>
+
+        <div class="content">
+            <!-- نظرة عامة -->
+            <div class="section-title"><i class="fas fa-globe"></i> نظرة عامة</div>
+            <p>منصة متعددة الأطراف (راكب، سائق، أدمن، سوبر أدمن) تعمل على الهواتف الذكية وتوفر حجوزات التاكسي بناءً على
+                أقرب موقع، مع إشعارات فورية، ونظام فروع متكامل، ودردشة مدمجة، ولوحة تحكم كاملة. تعتمد على
+                <strong>PHP/Laravel</strong> و <strong>Firebase (FCM + Realtime DB)</strong>.</p>
+
+            <!-- الميزات -->
+            <div class="section-title"><i class="fas fa-star-of-life"></i> الميزات الرئيسية</div>
+            <div class="grid-3">
+                <div class="card"><i class="fas fa-map-marker-alt"></i>
+                    <h3>خرائط وتتبع حي</h3>
+                    <p>عرض أقرب تكسي، حساب المسافة بالدقيقة، تتبع فوري عبر Firebase RTDB.</p>
+                </div>
+                <div class="card"><i class="fas fa-bell"></i>
+                    <h3>إشعارات لحظية</h3>
+                    <p>عبر FCM حتى لو كان التطبيق مغلقاً (طلب جديد، قبول، وصول).</p>
+                </div>
+                <div class="card"><i class="fas fa-comments"></i>
+                    <h3>دردشة مدمجة</h3>
+                    <p>بين السائق والأدمن مع إشعارات فورية وإرسال صور.</p>
+                </div>
+                <div class="card"><i class="fas fa-user-shield"></i>
+                    <h3>صلاحيات متعددة</h3>
+                    <p>SuperAdmin، SubAdmin لكل فرع، وأدمن عادي.</p>
+                </div>
+                <div class="card"><i class="fas fa-store"></i>
+                    <h3>إدارة الفروع</h3>
+                    <p>فروع حسب المدن، توزيع الطلبات داخل نفس الفرع.</p>
+                </div>
+                <div class="card"><i class="fas fa-chart-line"></i>
+                    <h3>مراقبة متصلين</h3>
+                    <p>معرفة المستخدمين والسائقين النشطين حالياً.</p>
+                </div>
+            </div>
+
+            <!-- الصلاحيات -->
+            <div class="section-title"><i class="fas fa-users"></i> هيكل الصلاحيات</div>
+            <div class="grid-roles">
+                <div class="card">
+                    <div class="role-badge" style="background:#ffe6d5;"><i class="fas fa-crown"></i> Super Admin</div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> رؤية كل الفروع والسائقين والمستخدمين.</li>
+                        <li><i class="fas fa-check-circle"></i> إضافة/تعديل الفروع ومديريها.</li>
+                        <li><i class="fas fa-check-circle"></i> التحكم بالعمولة والأسعار.</li>
+                        <li><i class="fas fa-check-circle"></i> مشاهدة كل الدردشات.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="role-badge" style="background:#e0f2fe;"><i class="fas fa-user-tie"></i> Sub Admin</div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> التحكم بسائقين فرعه فقط.</li>
+                        <li><i class="fas fa-check-circle"></i> قبول/رفض تسجيل السائقين.</li>
+                        <li><i class="fas fa-check-circle"></i> الدردشة مع سائقيه.</li>
+                        <li><i class="fas fa-check-circle"></i> تقارير الفرع.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="role-badge" style="background:#e6f9ed;"><i class="fas fa-users"></i> السائقون والركاب
+                    </div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> تسجيل سائق جديد (موافقة الأدمن).</li>
+                        <li><i class="fas fa-check-circle"></i> راكب: طلب، تتبع، تقييم.</li>
+                        <li><i class="fas fa-check-circle"></i> سائق: تغيير الحالة، قبول/رفض.</li>
+                        <li><i class="fas fa-check-circle"></i> إشعارات فورية.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- التقنية والإشعارات -->
+            <div class="section-title"><i class="fas fa-bolt"></i> الإشعارات والتتبع الحي</div>
+            <div class="tech-stack">
+                <p><strong>الإشعارات:</strong> Firebase Cloud Messaging (FCM) – ترسل من Laravel API فور حدوث حدث.</p>
+                <p><strong>التتبع الحي:</strong> السائق يكتب موقعه كل 3 ثوانٍ في Firebase Realtime DB. الراكب يستمع
+                    مباشرة ويعرض الخريطة. لا حاجة لـ WebSockets.</p>
+                <p><strong>المسافة بالدقيقة:</strong> تحسب عبر Google Maps Distance Matrix API من تطبيق الراكب أو من
+                    Laravel عند الطلب.</p>
+            </div>
+
+            <!-- جداول التقديرات المتجاوبة -->
+            <div class="section-title"><i class="fas fa-chart-simple"></i> التقديرات المالية والزمنية</div>
+               <div class="table-responsive">
+                <table class="estimates-table">
+                    <thead>
+                        <tr>
+                            <th>📅 الجدول الزمني (بالأسابيع)</th>
+                            <th>المدة    <br>      <span style="color: #f1d324;"> ملاحظة : هذا حد زمني تقريبي فقط يمكن الانتهاء ب اسرع وقت ممكن</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>الأسبوع 1: تحليل، تصميم قاعدة البيانات، إعداد البيئة</td>
+                            <td>اسبوع</td>
+                        </tr>
+                        <tr>
+                            <td>الأسبوع 2: بناء API Laravel الأساسي</td>
+                            <td>اسبوع</td>
+                        </tr>
+                        <tr>
+                            <td>الأسبوع 3: لوحة تحكم الويب</td>
+                            <td>اسبوع</td>
+                        </tr>
+                        <tr>
+                            <td>الأسبوع 4: تطوير تطبيق الموبايل (خرائط، طلب، تتبع، شات)</td>
+                            <td>اسبوع</td>
+                        </tr>
+                        <tr>
+                            <td>الأسبوع الاخير: دمج Firebase RTDB و FCM واختبار التتبع</td>
+                            <td>أسبوع واحد</td>
+                        </tr>
+                        <tr>
+                            <td>الأسبوع 11-12: اختبار شامل، تصليح أخطاء، نشر نهائي</td>
+                            <td>أسبوعان</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>المدة الإجمالية</strong></td>
+                            <td><strong>10 – 12 أسبوعاً</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-responsive">
+                <table class="estimates-table">
+                    <thead>
+                        <tr>
+                            <th>💰 تقدير التكاليف (دولار أمريكي)</th>
+                            <th>المبلغ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Backend API (Laravel) + قاعدة البيانات</td>
+                            <td>350 $</td>
+                        </tr>
+                        <tr>
+                            <td>2. لوحة تحكم الويب (SuperAdmin & SubAdmin)</td>
+                            <td>200 $</td>
+                        </tr>
+                        <tr>
+                            <td>3. تطبيق الموبايل (راكب + سائق) لنظام Android أو iOS الأول</td>
+                            <td>500 $</td>
+                        </tr>
+                        <tr>
+                            <td>4. دمج Firebase (FCM + Realtime Database)</td>
+                            <td>200 $</td>
+                        </tr>
+                        <tr>
+                            <td>5. اختبارات، توثيق، دعم شهر</td>
+                            <td>300 $</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>المجموع </strong></td>
+                            <td><strong>1,550 $</strong></td>
+                        </tr>
+                         <tr class="total-row">
+                            <td><strong>المجموع النهائي  مع الخصم </strong></td>
+                            <td><strong>1,550 $   <br>    <span style="color: #2b7a4b;">1,450 $</span> </strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+         
+            <div class="note"><i class="fas fa-info-circle"></i> الأسعار قابلة للتفاوض حسب الميزانية والميزات الإضافية
+                (مثل iOS و Android معاً). الجدول الزمني مرن حسب توفر الفريق.</div>
+
+            <!-- التقنيات -->
+            <div class="section-title"><i class="fas fa-microchip"></i> التقنيات المقترحة</div>
+            <div class="tech-items">
+                <span class="tech-tag"><i class="fab fa-laravel"></i> Laravel 11</span>
+                <span class="tech-tag"><i class="fas fa-database"></i> MySQL</span>
+                <span class="tech-tag"><i class="fas fa-fire"></i> Firebase FCM + RTDB</span>
+                <span class="tech-tag"><i class="fas fa-map"></i> Google Maps API</span>
+                <span class="tech-tag"><i class="fab fa-react"></i> React Native / Flutter</span>
+                <span class="tech-tag"><i class="fas fa-server"></i> VPS / استضافة</span>
+            </div>
+
+            <hr>
+            <div style="text-align: center; padding: 0.5rem;">
+                <p><strong>Laravel + Firebase (بدون تعقيد WebSockets)</strong> – حل مثالي لسوريا (قامشلي) بأقل تكلفة
+                    وأعلى موثوقية.</p>
+                <button class="btn-demo"
+                    onclick="alert('للتواصل ومناقشة التفاصيل، يرجى مراسلتي عبر البريد أو الواتساب.')"><i
+                        class="fas fa-envelope"></i> تواصل مع المطور</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-taxi"></i> خطة مشروع تطبيق حجوزات التاكسي – نسخة متجاوبة بالكامل © 2026
+        </div>
+    </div>
+</body>
+
+</html>
