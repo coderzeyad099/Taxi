@@ -1,10 +1,11 @@
+       
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>تطبيق حجوزات التاكسي - خطة المشروع (نسخة متجاوبة بالكامل)</title>
+    <title>نيون 2026 | موقعك وتطبيقك – مستقبل أرباحك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -14,478 +15,737 @@
         }
 
         body {
-            font-family: 'Segoe UI', 'Tahoma', 'Cairo', sans-serif;
-            background: linear-gradient(145deg, #f4f7fc 0%, #e9eef3 100%);
-            color: #1f2a44;
-            line-height: 1.5;
-            padding: 1rem;
-        }
-
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 1.5rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #0d1117 0%, #010409 100%);
+            color: #e6edf3;
+            line-height: 1.6;
+            scroll-behavior: smooth;
             overflow-x: hidden;
         }
 
-        .hero {
-            background: linear-gradient(135deg, #0b2b5e, #132c4c);
-            color: white;
-            padding: 2rem 1.5rem;
-            text-align: center;
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(88, 166, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88, 166, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
         }
 
-        .hero h1 {
-            font-size: clamp(1.6rem, 6vw, 2.5rem);
-            margin-bottom: 0.75rem;
-            font-weight: 700;
+        .ambient-light {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
         }
+        .light-1 { top: -200px; right: -100px; background: #58a6ff; }
+        .light-2 { bottom: -200px; left: -100px; background: #a371f7; }
 
-        .hero h1 i {
-            margin-left: 0.5rem;
-            color: #ffd966;
-        }
-
-        .hero p {
-            font-size: clamp(1rem, 4vw, 1.2rem);
-            max-width: 700px;
+        .container {
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
         }
 
-        .badge {
-            display: inline-block;
-            background: #ff9f1c;
-            color: #1f2a44;
-            padding: 0.3rem 1rem;
-            border-radius: 40px;
-            font-weight: bold;
-            margin-top: 1rem;
-            font-size: 0.85rem;
+        section {
+            padding: 80px 0;
         }
 
-        .content {
-            padding: 1.5rem;
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #58a6ff, #a371f7, #79c0ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 24px;
+            line-height: 1.4;
+            letter-spacing: -0.5px;
         }
 
-        .section-title {
-            font-size: clamp(1.4rem, 5vw, 1.9rem);
+        h2 {
+            font-size: 2.2rem;
             font-weight: 700;
-            margin: 1.5rem 0 1rem;
-            border-right: 6px solid #ff9f1c;
-            padding-right: 1rem;
-            color: #0b2b5e;
-        }
-
-        /* الشبكات المتجاوبة */
-        .grid-3,
-        .grid-2,
-        .grid-roles {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .card {
-            background: #ffffff;
-            border-radius: 1.2rem;
-            padding: 1.2rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e2edf7;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.1);
-        }
-
-        .card i {
-            font-size: 1.8rem;
-            color: #ff9f1c;
-            margin-bottom: 0.8rem;
+            color: #c9d1d9;
+            position: relative;
             display: inline-block;
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            right: 0;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #58a6ff, #a371f7);
+            border-radius: 2px;
+            opacity: 0.6;
         }
 
-        .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: #0f2b4d;
+        h3 {
+            color: #e6edf3;
+            font-weight: 600;
         }
 
-        .card p {
+        .section-sub {
+            font-size: 1.15rem;
+            color: #8b949e;
+            max-width: 600px;
+            margin-top: -30px;
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.1), rgba(163, 113, 247, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            color: #58a6ff;
+            font-weight: 500;
+            padding: 14px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover {
+            border-color: rgba(88, 166, 255, 0.6);
+            color: #79c0ff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(88, 166, 255, 0.15);
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(139, 148, 158, 0.3);
+            color: #8b949e;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        .btn-outline:hover {
+            border-color: rgba(163, 113, 247, 0.5);
+            color: #a371f7;
+            background: rgba(163, 113, 247, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 60px;
+            padding: 60px 0 40px;
+            min-height: 90vh;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-stats {
+            flex: 0.9;
+            background: rgba(22, 27, 34, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            transition: all 0.4s ease;
+        }
+        .hero-stats:hover {
+            border-color: rgba(88, 166, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .stat-item {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(48, 54, 61, 0.4);
+        }
+        .stat-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #58a6ff, #a371f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-weight: 400;
+            color: #8b949e;
             font-size: 0.95rem;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        .role-badge {
-            background: #eef2ff;
-            padding: 0.2rem 0.8rem;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            display: inline-block;
-            margin-bottom: 0.75rem;
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .benefit-card {
+            background: rgba(22, 27, 34, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 36px 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(48, 54, 61, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(88, 166, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .benefit-card:hover::before {
+            opacity: 1;
+        }
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.1), rgba(163, 113, 247, 0.1));
+            border: 1px solid rgba(88, 166, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #58a6ff;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+        .benefit-card:hover .card-icon {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.15), rgba(163, 113, 247, 0.15));
+            transform: scale(1.05);
+        }
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .benefit-card p {
+            color: #8b949e;
+            font-size: 0.95rem;
+            line-height: 1.7;
         }
 
-        .tech-stack {
-            background: #f8fafc;
-            border-radius: 1.2rem;
-            padding: 1.2rem;
-            margin: 1rem 0;
+        .stats-showcase {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.8), rgba(13, 17, 23, 0.9));
+            border-radius: 32px;
+            padding: 60px 48px;
+            border: 1px solid rgba(48, 54, 61, 0.5);
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
         }
-
-        .tech-items {
+        .stats-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(88, 166, 255, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .stats-inner {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 0.8rem;
+            justify-content: space-between;
+            gap: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .stats-inner > div {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+        }
+        .stats-inner .big-number {
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #58a6ff, #a371f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .stats-inner p {
+            font-size: 1rem;
+            color: #8b949e;
+            line-height: 1.6;
         }
 
-        .tech-tag {
-            background: white;
-            border: 1px solid #cbd5e1;
-            padding: 0.3rem 1rem;
-            border-radius: 40px;
-            font-size: 0.85rem;
+        .testimonial {
+            background: rgba(22, 27, 34, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 48px;
+            margin-top: 40px;
+            border: 1px solid rgba(48, 54, 61, 0.4);
+            position: relative;
+        }
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            font-size: 6rem;
+            color: rgba(88, 166, 255, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+        .quote {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #c9d1d9;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        .client-name {
+            margin-top: 24px;
+            font-weight: 600;
+            color: #58a6ff;
+            font-size: 1rem;
+        }
+        .client-title {
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.7), rgba(13, 17, 23, 0.8));
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 64px 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(48, 54, 61, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(88, 166, 255, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            padding: 48px 0;
+            text-align: center;
+            border-top: 1px solid rgba(48, 54, 61, 0.4);
+            color: #6e7681;
+            font-weight: 400;
+        }
+        .footer-features {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        .footer-features span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-2026 {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(88, 166, 255, 0.08);
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(88, 166, 255, 0.15);
+            color: #58a6ff;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
             font-weight: 500;
         }
 
-        .tech-tag i {
-            margin-left: 0.3rem;
-            color: #ff9f1c;
-        }
-
-        .feature-list {
-            list-style: none;
-            margin-top: 0.5rem;
-        }
-
-        .feature-list li {
-            margin-bottom: 0.6rem;
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(22, 27, 34, 0.9);
+            border: 1px solid rgba(48, 54, 61, 0.6);
             display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .feature-list li i {
-            font-size: 1rem;
-            width: 1.4rem;
-            margin-top: 0.2rem;
-            color: #2b7a4b;
-        }
-
-        /* جداول متجاوبة (تمرير أفقي) */
-        .table-responsive {
-            overflow-x: auto;
-            margin: 1rem 0;
-            border-radius: 1rem;
-        }
-
-        .estimates-table {
-            width: 100%;
-            min-width: 500px;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 1rem;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .estimates-table th {
-            background: #0b2b5e;
-            color: white;
-            padding: 0.8rem;
-            font-size: 1rem;
-            text-align: center;
-        }
-
-        .estimates-table td {
-            padding: 0.7rem;
-            border-bottom: 1px solid #e2edf7;
-            text-align: right;
-        }
-
-        .estimates-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .total-row {
-            background: #fff6e5;
-            font-weight: bold;
-        }
-
-        .note {
-            font-size: 0.85rem;
-            color: #4a627a;
-            text-align: center;
-            margin-top: 1rem;
-        }
-
-        hr {
-            margin: 2rem 0;
-            border: 0;
-            height: 1px;
-            background: linear-gradient(to right, #cbd5e1, transparent);
-        }
-
-        .footer {
-            background: #0b2b5e;
-            color: white;
-            text-align: center;
-            padding: 1.2rem;
-            font-size: 0.8rem;
-        }
-
-        .btn-demo {
-            background: #ff9f1c;
-            color: #1f2a44;
-            border: none;
-            padding: 0.5rem 1.2rem;
-            border-radius: 40px;
-            font-weight: bold;
-            font-size: 0.9rem;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            transition: 0.2s;
-            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+            z-index: 99;
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+        #scrollTopBtn.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        #scrollTopBtn:hover {
+            border-color: rgba(88, 166, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        #scrollTopBtn i {
+            color: #8b949e;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        #scrollTopBtn:hover i {
+            color: #58a6ff;
         }
 
-        .btn-demo:hover {
-            background: #ffb347;
-            transform: scale(1.02);
+        @media (max-width: 850px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.7rem; }
+            .hero { flex-direction: column; min-height: auto; }
+            .hero-stats { width: 100%; }
+            section { padding: 60px 0; }
+            .stats-inner { flex-direction: column; gap: 20px; }
+            .stats-showcase { padding: 40px 24px; }
+        }
+        @media (max-width: 550px) {
+            .benefits-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 20px; }
+            .testimonial { padding: 32px 24px; }
+            .cta-section { padding: 48px 24px; }
         }
 
-        /* تحسين للشاشات الصغيرة جداً */
-        @media (max-width: 600px) {
-            .content {
-                padding: 1rem;
-            }
-
-            .card {
-                padding: 1rem;
-            }
-
-            .card h3 {
-                font-size: 1.2rem;
-            }
-
-            .section-title {
-                margin-top: 1rem;
-            }
-
-            .hero {
-                padding: 1.5rem 1rem;
-            }
-
-            .estimates-table th,
-            .estimates-table td {
-                padding: 0.5rem;
-                font-size: 0.85rem;
-            }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
         }
     </style>
 </head>
-
 <body>
-    <div class="container">
+
+<div class="ambient-light light-1"></div>
+<div class="ambient-light light-2"></div>
+
+<div class="container">
+    <!-- Hero Section -->
+    <section style="padding-top: 60px;">
         <div class="hero">
-            <h1><i class="fas fa-taxi"></i> تطبيق حجوزات التاكسي الذكي</h1>
-            <p>نظام متكامل للإدارة، الحجوزات الفورية، الدردشة، وتتبع السائقين لحظة بلحظة</p>
-            <div class="badge"><i class="fas fa-check-circle"></i> Laravel + Firebase (بدون WebSockets)</div>
-        </div>
-
-        <div class="content">
-            <!-- نظرة عامة -->
-            <div class="section-title"><i class="fas fa-globe"></i> نظرة عامة</div>
-            <p>منصة متعددة الأطراف (راكب، سائق، أدمن، سوبر أدمن) تعمل على الهواتف الذكية وتوفر حجوزات التاكسي بناءً على
-                أقرب موقع، مع إشعارات فورية، ونظام فروع متكامل، ودردشة مدمجة، ولوحة تحكم كاملة. تعتمد على
-                <strong>PHP/Laravel</strong> و <strong>Firebase (FCM + Realtime DB)</strong>.</p>
-
-            <!-- الميزات -->
-            <div class="section-title"><i class="fas fa-star-of-life"></i> الميزات الرئيسية</div>
-            <div class="grid-3">
-                <div class="card"><i class="fas fa-map-marker-alt"></i>
-                    <h3>خرائط وتتبع حي</h3>
-                    <p>عرض أقرب تكسي، حساب المسافة بالدقيقة، تتبع فوري عبر Firebase RTDB.</p>
+            <div class="hero-content">
+                <div class="badge-2026">
+                    <i class="fas fa-sparkles" style="font-size: 0.7rem;"></i>
+                    NEON 2026 | المستقبل اليوم
                 </div>
-                <div class="card"><i class="fas fa-bell"></i>
-                    <h3>إشعارات لحظية</h3>
-                    <p>عبر FCM حتى لو كان التطبيق مغلقاً (طلب جديد، قبول، وصول).</p>
-                </div>
-                <div class="card"><i class="fas fa-comments"></i>
-                    <h3>دردشة مدمجة</h3>
-                    <p>بين السائق والأدمن مع إشعارات فورية وإرسال صور.</p>
-                </div>
-                <div class="card"><i class="fas fa-user-shield"></i>
-                    <h3>صلاحيات متعددة</h3>
-                    <p>SuperAdmin، SubAdmin لكل فرع، وأدمن عادي.</p>
-                </div>
-                <div class="card"><i class="fas fa-store"></i>
-                    <h3>إدارة الفروع</h3>
-                    <p>فروع حسب المدن، توزيع الطلبات داخل نفس الفرع.</p>
-                </div>
-                <div class="card"><i class="fas fa-chart-line"></i>
-                    <h3>مراقبة متصلين</h3>
-                    <p>معرفة المستخدمين والسائقين النشطين حالياً.</p>
+                <h1>موقعك وتطبيقك <br> سلاحك الرقمي لقيادة السوق</h1>
+                <p style="font-size: 1.15rem; margin: 24px 0 36px; color: #8b949e; max-width: 540px; line-height: 1.8;">
+                    عصر 2026 يتطلب حضوراً رقمياً متميزاً عبر كل المنصات. أكثر من 89% من العملاء يتفاعلون مع العلامات التجارية عبر المواقع والتطبيقات. كن متقدماً بخطوة واجذب عملاء الغد اليوم.
+                </p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center;">
+                    <a href="#cta" class="btn-primary">
+                        <i class="fas fa-bolt"></i>
+                        أطلق مشروعك الرقمي الآن
+                    </a>
+                    <a href="#benefits" style="color: #8b949e; text-decoration: none; font-weight: 400; transition: color 0.3s; display: flex; align-items: center; gap: 8px;">
+                        اكتشف المزايا
+                        <i class="fas fa-arrow-left" style="font-size: 0.8rem;"></i>
+                    </a>
                 </div>
             </div>
-
-            <!-- الصلاحيات -->
-            <div class="section-title"><i class="fas fa-users"></i> هيكل الصلاحيات</div>
-            <div class="grid-roles">
-                <div class="card">
-                    <div class="role-badge" style="background:#ffe6d5;"><i class="fas fa-crown"></i> Super Admin</div>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check-circle"></i> رؤية كل الفروع والسائقين والمستخدمين.</li>
-                        <li><i class="fas fa-check-circle"></i> إضافة/تعديل الفروع ومديريها.</li>
-                        <li><i class="fas fa-check-circle"></i> التحكم بالعمولة والأسعار.</li>
-                        <li><i class="fas fa-check-circle"></i> مشاهدة كل الدردشات.</li>
-                    </ul>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">+97%</span>
+                    <span class="stat-label">من العملاء يستخدمون المواقع والتطبيقات قبل اتخاذ قرار الشراء</span>
                 </div>
-                <div class="card">
-                    <div class="role-badge" style="background:#e0f2fe;"><i class="fas fa-user-tie"></i> Sub Admin</div>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check-circle"></i> التحكم بسائقين فرعه فقط.</li>
-                        <li><i class="fas fa-check-circle"></i> قبول/رفض تسجيل السائقين.</li>
-                        <li><i class="fas fa-check-circle"></i> الدردشة مع سائقيه.</li>
-                        <li><i class="fas fa-check-circle"></i> تقارير الفرع.</li>
-                    </ul>
+                <div class="stat-item">
+                    <span class="stat-number">$5.4T</span>
+                    <span class="stat-label">حجم التجارة الإلكترونية العالمية عبر المواقع والتطبيقات عام 2026</span>
                 </div>
-                <div class="card">
-                    <div class="role-badge" style="background:#e6f9ed;"><i class="fas fa-users"></i> السائقون والركاب
-                    </div>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check-circle"></i> تسجيل سائق جديد (موافقة الأدمن).</li>
-                        <li><i class="fas fa-check-circle"></i> راكب: طلب، تتبع، تقييم.</li>
-                        <li><i class="fas fa-check-circle"></i> سائق: تغيير الحالة، قبول/رفض.</li>
-                        <li><i class="fas fa-check-circle"></i> إشعارات فورية.</li>
-                    </ul>
+                <div class="stat-item">
+                    <span class="stat-number">84%</span>
+                    <span class="stat-label">من المستهلكين يثقون بالعلامات التي تمتلك موقعاً وتطبيقاً احترافيين</span>
                 </div>
-            </div>
-
-            <!-- التقنية والإشعارات -->
-            <div class="section-title"><i class="fas fa-bolt"></i> الإشعارات والتتبع الحي</div>
-            <div class="tech-stack">
-                <p><strong>الإشعارات:</strong> Firebase Cloud Messaging (FCM) – ترسل من Laravel API فور حدوث حدث.</p>
-                <p><strong>التتبع الحي:</strong> السائق يكتب موقعه كل 3 ثوانٍ في Firebase Realtime DB. الراكب يستمع
-                    مباشرة ويعرض الخريطة. لا حاجة لـ WebSockets.</p>
-                <p><strong>المسافة بالدقيقة:</strong> تحسب عبر Google Maps Distance Matrix API من تطبيق الراكب أو من
-                    Laravel عند الطلب.</p>
-            </div>
-
-            <!-- جداول التقديرات المتجاوبة -->
-            <div class="section-title"><i class="fas fa-chart-simple"></i> التقديرات المالية والزمنية</div>
-               <div class="table-responsive">
-                <table class="estimates-table">
-                    <thead>
-                        <tr>
-                            <th>📅 الجدول الزمني (بالأسابيع)</th>
-                            <th>المدة    <br>      <span style="color: #f1d324;"> ملاحظة : هذا حد زمني تقريبي فقط يمكن الانتهاء ب اسرع وقت ممكن</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>الأسبوع 1: تحليل، تصميم قاعدة البيانات، إعداد البيئة</td>
-                            <td>اسبوع</td>
-                        </tr>
-                        <tr>
-                            <td>الأسبوع 2: بناء API Laravel الأساسي</td>
-                            <td>اسبوع</td>
-                        </tr>
-                        <tr>
-                            <td>الأسبوع 3: لوحة تحكم الويب</td>
-                            <td>اسبوع</td>
-                        </tr>
-                        <tr>
-                            <td>الأسبوع 4: تطوير تطبيق الموبايل (خرائط، طلب، تتبع، شات)</td>
-                            <td>اسبوع</td>
-                        </tr>
-                        <tr>
-                            <td>الأسبوع الاخير: دمج Firebase RTDB و FCM واختبار التتبع</td>
-                            <td>أسبوع واحد</td>
-                        </tr>
-                        <tr>
-                            <td>الأسبوع 11-12: اختبار شامل، تصليح أخطاء، نشر نهائي</td>
-                            <td>أسبوعان</td>
-                        </tr>
-                        <tr class="total-row">
-                            <td><strong>المدة الإجمالية</strong></td>
-                            <td><strong>3 – 4 أسابيع</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="table-responsive">
-                <table class="estimates-table">
-                    <thead>
-                        <tr>
-                            <th>💰 تقدير التكاليف (دولار أمريكي)</th>
-                            <th>المبلغ</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1. Backend API (Laravel) + قاعدة البيانات</td>
-                            <td>350 $</td>
-                        </tr>
-                        <tr>
-                            <td>2. لوحة تحكم الويب (SuperAdmin & SubAdmin)</td>
-                            <td>200 $</td>
-                        </tr>
-                        <tr>
-                            <td>3. تطبيق الموبايل (راكب + سائق) لنظام Android أو iOS الأول</td>
-                            <td>500 $</td>
-                        </tr>
-                        <tr>
-                            <td>4. دمج Firebase (FCM + Realtime Database)</td>
-                            <td>200 $</td>
-                        </tr>
-                        <tr>
-                            <td>5. اختبارات، توثيق، دعم شهر</td>
-                            <td>300 $</td>
-                        </tr>
-                        <tr class="total-row">
-                            <td><strong>المجموع </strong></td>
-                            <td><strong>1,550 $</strong></td>
-                        </tr>
-                         <tr class="total-row">
-                            <td><strong>المجموع النهائي  مع الخصم </strong></td>
-                            <td><strong>1,550 $   <br>    <span style="color: #2b7a4b;">1,450 $</span> </strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-         
-            <div class="note"><i class="fas fa-info-circle"></i> الأسعار قابلة للتفاوض حسب الميزانية والميزات الإضافية
-                (مثل iOS و Android معاً). الجدول الزمني مرن حسب توفر الفريق.</div>
-
-            <!-- التقنيات -->
-            <div class="section-title"><i class="fas fa-microchip"></i> التقنيات المقترحة</div>
-            <div class="tech-items">
-                <span class="tech-tag"><i class="fab fa-laravel"></i> Laravel 11</span>
-                <span class="tech-tag"><i class="fas fa-database"></i> MySQL</span>
-                <span class="tech-tag"><i class="fas fa-fire"></i> Firebase FCM + RTDB</span>
-                <span class="tech-tag"><i class="fas fa-map"></i> Google Maps API</span>
-                <span class="tech-tag"><i class="fab fa-react"></i> React Native / Flutter</span>
-                <span class="tech-tag"><i class="fas fa-server"></i> VPS / استضافة</span>
-            </div>
-
-            <hr>
-            <div style="text-align: center; padding: 0.5rem;">
-                <p><strong>Laravel + Firebase (بدون تعقيد WebSockets)</strong> – حل مثالي لسوريا (قامشلي) بأقل تكلفة
-                    وأعلى موثوقية.</p>
-              
             </div>
         </div>
+    </section>
 
-        <div class="footer">
-            <i class="fas fa-taxi"></i> خطة مشروع تطبيق حجوزات التاكسي – نسخة متجاوبة بالكامل © 2026
+    <!-- Benefits -->
+    <section id="benefits">
+        <div style="text-align: center;">
+            <h2>فوائد استراتيجية 2026</h2>
+            <div class="section-sub">مع موقع وتطبيق احترافيين، تحقق نمواً مستداماً وثقة لا محدودة</div>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>تواجد متكامل عبر كل المنصات</h3>
+                <p>موقعك يعمل على كل الأجهزة وتطبيقك في جيب عملائك. تجربة سلسة متوافقة مع الهواتف والحواسيب والأجهزة اللوحية.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-bell"></i></div>
+                <h3>إشعارات فورية وتفاعل مباشر</h3>
+                <p>التطبيق يمنحك قناة اتصال مباشرة مع عملائك عبر الإشعارات الفورية، مما يزيد معدلات التفاعل والولاء بنسبة 85%.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-infinity"></i></div>
+                <h3>خدمة 24/7 بدعم ذكاء اصطناعي</h3>
+                <p>موقعك وتطبيقك يعملان ليل نهار، مع روبوتات محادثة آلية تخدم عملاءك حتى أثناء إجازتك، مما يرفع المبيعات بنسبة 68%.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-globe-asia"></i></div>
+                <h3>اختراق الأسواق العالمية</h3>
+                <p>تجاوز الحدود التقليدية وصولاً لأي عميل في أي مدينة. المنصة الرقمية تمنحك فرصة التوسع بدون تكاليف فروع حقيقية.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>مصداقية وسمعة رقمية</h3>
+                <p>الموقع والتطبيق الاحترافيان يعكسان قوة علامتك. 94% من الانطباعات الأولى تعتمد على جودة تجربتك الرقمية.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>تسويق رقمي متقدم</h3>
+                <p>SEO متقدم وتحليلات فورية، حملات مدعومة بالذكاء الاصطناعي تجلب زواراً مستهدفين عبر موقعك وتطبيقك بتكلفة أقل.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-database"></i></div>
+                <h3>بيانات في الوقت الفعلي</h3>
+                <p>راقب سلوك المستخدمين عبر الموقع والتطبيق، احتياجاتهم، واستراتيجيات المنافسين. قراراتك قائمة على بيانات دقيقة.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                <h3>قفز فوق المنافسين</h3>
+                <p>عام 2026، الشركات التي تمتلك حضوراً رقمياً متكاملاً (موقع + تطبيق) تسيطر على 78% من حصص السوق.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-showcase">
+        <div class="stats-inner">
+            <div>
+                <span class="big-number">+150%</span>
+                <p>متوسط زيادة التحويلات بعد إطلاق موقع وتطبيق احترافيين</p>
+            </div>
+            <div>
+                <span class="big-number">80%</span>
+                <p>من المتسوقين يفضلون العلامات التي تقدم تطبيقاً سريعاً وسهلاً</p>
+            </div>
+            <div>
+                <span class="big-number">6x</span>
+                <p>عائد استثمار يفوق 6 أضعاف مع تكامل الموقع والتطبيق والذكاء الاصطناعي</p>
+            </div>
         </div>
     </div>
-</body>
 
+    <!-- Why Now -->
+    <section>
+        <div style="display: flex; flex-wrap: wrap; gap: 60px; align-items: center;">
+            <div style="flex:1; min-width: 300px;">
+                <div class="card-icon" style="width: 64px; height: 64px; font-size: 1.8rem; margin-bottom: 24px;">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h2 style="margin-bottom: 20px;">عصر 2026:<br>المنصة الرقمية المتكاملة هي محور أرباحك</h2>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 32px; color:#8b949e;">
+                    مع تطور الذكاء الاصطناعي والواقع المعزز، لم يعد الموقع أو التطبيق وحدهما كافيين. النجاح يأتي من تكاملهما لتجربة مستخدم سلسة عبر كل الأجهزة. تخيل أن تحصل على عملاء من جميع أنحاء العالم وأنت جالس في مكتبك.
+                </p>
+                <a href="#cta" class="btn-outline">
+                    <i class="fas fa-rocket"></i>
+                    اطلب استشارة مجانية
+                </a>
+            </div>
+            <div style="flex:1; min-width: 300px; background: rgba(22, 27, 34, 0.6); backdrop-filter: blur(12px); border-radius: 24px; padding: 48px; text-align: center; border: 1px solid rgba(48, 54, 61, 0.4);">
+                <div style="width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, rgba(88, 166, 255, 0.1), rgba(163, 113, 247, 0.1)); border: 1px solid rgba(88, 166, 255, 0.15); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                    <i class="fas fa-brain" style="font-size: 2rem; color: #58a6ff;"></i>
+                </div>
+                <div style="font-weight: 700; margin-bottom: 16px; font-size: 1.6rem; color: #e6edf3;">
+                    لا تنتظر حتى يسبقك الـ AI
+                </div>
+                <p style="color: #8b949e; line-height: 1.7;">
+                    المنافسون يبنون الآن مواقعهم وتطبيقاتهم. منصتك الرقمية المتكاملة تضمن لك التميز وجذب الجيل الرقمي.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <div class="testimonial">
+        <div class="quote">
+            "بعد إطلاق الموقع والتطبيق معاً، تضاعفت زياراتنا عبر محركات البحث خلال 60 يوماً، وحققنا زيادة في المبيعات بلغت 310%! التطبيق وحده جلب لنا 40% من العملاء الجدد. أنصح أي صاحب عمل بالاستثمار في منصة رقمية متكاملة."
+        </div>
+        <div class="client-name">سارة الحمادي</div>
+        <div class="client-title">مؤسسة شركة "فيوتشر تك"</div>
+    </div>
+
+    <!-- CTA -->
+    <section id="cta">
+        <div class="cta-section">
+            <div class="cta-content">
+                <div style="width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(135deg, rgba(88, 166, 255, 0.1), rgba(163, 113, 247, 0.1)); border: 1px solid rgba(88, 166, 255, 0.15); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+                    <i class="fas fa-crown" style="font-size: 1.6rem; color: #a371f7;"></i>
+                </div>
+                <h2 style="margin-bottom: 20px;">جاهز لتنطلق إلى قمة 2026؟</h2>
+                <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 40px; color:#8b949e; line-height: 1.7;">
+                    نقدم لك موقعاً وتطبيقاً بتصميم عصري، سرعة فائقة، وتجربة مستخدم تخطف الأبصار عبر كل الأجهزة. ازدهر في السوق الرقمي وحول زوارك إلى عملاء دائمين.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
+                    <a href="#" class="btn-primary" style="font-size: 1.05rem;">
+                        <i class="fas fa-handshake"></i>
+                        اطلب منصتك الرقمية الآن
+                    </a>
+                    <a href="#" class="btn-outline">
+                        <i class="fas fa-vr-cardboard"></i>
+                        تجربة استشارة افتراضية
+                    </a>
+                </div>
+                <div style="margin-top: 40px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 0.85rem; color: #6e7681;">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <i class="fas fa-check-circle" style="color: #58a6ff; font-size: 0.8rem;"></i>
+                        موقع + تطبيق عصريان
+                    </span>
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <i class="fas fa-check-circle" style="color: #58a6ff; font-size: 0.8rem;"></i>
+                        أداء خارق
+                    </span>
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <i class="fas fa-check-circle" style="color: #58a6ff; font-size: 0.8rem;"></i>
+                        دعم تقني بالذكاء الاصطناعي
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 – استثمر في مستقبل مشرق مع منصة رقمية متكاملة (موقع + تطبيق)</p>
+        <div class="footer-features">
+            <span><i class="fas fa-globe" style="color:#58a6ff;"></i> موقع احترافي</span>
+            <span><i class="fas fa-mobile-alt" style="color:#a371f7;"></i> تطبيق ذكي</span>
+            <span><i class="fas fa-brain" style="color:#58a6ff;"></i> مدعوم بالذكاء الاصطناعي</span>
+        </div>
+    </footer>
+</div>
+
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'});" aria-label="العودة للأعلى">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            scrollBtn.classList.add('visible');
+        } else {
+            scrollBtn.classList.remove('visible');
+        }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#") return;
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section, .benefit-card, .stats-showcase, .testimonial').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(el);
+    });
+</script>
+</body>
 </html>
